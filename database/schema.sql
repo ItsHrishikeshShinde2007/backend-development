@@ -22,3 +22,19 @@ VALUES
     (11, 'Ferrari 488 GTB', 'Ferrari', 'Italian', 2015, 660),
     (12, 'Lamborghini Huracan EVO', 'Lamborghini', 'Italian', 2019, 631),
     (13, 'Lamborghini Aventador SVJ', 'Lamborghini', 'Italian', 2018, 759);
+
+CREATE TABLE notes (
+    note_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    heading VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO notes (heading, content, created_at, updated_at)
+VALUES
+    ('Database Management', 'This is a subject that manages all the data within the app', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('IC engines', 'This is a subject that teaches how internal combustion engines works', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Induction studies', 'This is a subject that how the air gets inside the engine for better performance', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Superchargers', 'This is a subject that explains how the Superchargers work in a engine', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Turbochargers', 'This is a subject that explains how the Turbochargers work in a engine', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
