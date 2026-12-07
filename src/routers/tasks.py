@@ -1,28 +1,40 @@
-from pydantic import BaseModel
-from datetime import datetime
-from typing import Literal
+import sqlite3
 
 
-class TaskCreate(BaseModel):
-    title: str
-    description: str
-    priority : Literal['Low', 'Medium', 'High']
-    status : Literal['Pending', 'In Progress', 'Completed']
-    due_date : datetime | None = None
-    category_id : int
+from fastapi import APIRouter, Depends, HTTPException
+from database.connection import get_db
+from src.models.task import TaskCreate, TaskUpdate, TaskPatch
 
-class TaskUpdate(BaseModel):
-    title: str
-    description: str
-    priority : Literal['Low', 'Medium', 'High']
-    status : Literal['Pending', 'In Progress', 'Completed']
-    due_date : datetime | None = None
-    category_id : int
+router = APIRouter(
+    tags=["Tasks"]
+)
 
-class TaskPatch(BaseModel):
-    title: str | None = None
-    description: str | None = None
-    priority : Literal['Low', 'Medium', 'High'] | None = None
-    status : Literal['Pending', 'In Progress', 'Completed'] | None = None
-    due_date : datetime | None = None
-    category_id : int | None = None
+@router.get("/tasks")
+def get_all_tasks(connection: sqlite3.Connection = Depends(get_db)):
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM tasks;")
+    tasks = cursor.fetchall()
+    return [dict(task) for task in tasks]
+
+@router.get("/tasks/{task_id}")
+def get_a_task(task_id: int, connection: sqlite3.Connection = Depends(get_db)):
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM tasks WHERE id = ?;", (task_id,))
+    task = cursor.fetchone()
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found.")
+    return dict(task)
+
+@router.post("/tasks")
+def add_a_new_task(task: TaskCreate, connection: sqlite3.Connection = Depends(get_db)):
+    cursor = connection.cursor()
+    cursor.execute("INSERT INTO Task (title, description, priority, status, due_date, category_id) VALUES (?,?,?,?,?,?);", (task.title, task.description, task.priority, task.status, task.due_date, task.category_id))
+    connection.commit()
+    return {"message": "Task added successfully."}
+
+@router.put("/tasks/{task_id}")
+def update_a_task(task_id: int, task: TaskUpdate, connection: sqlite3.Connection = Depends(get_db)):
+    cursor = connection.cursor()
+    cursor.execute("UPDATE Task SET title = ?, description = ?, priority = ?, status = ?, due_date = ?, category_id = ? WHERE id = ?;", (task.title, task.description, task.priority, task.status, task.due_date, task.category_id, task_id))
+    connection.commit()
+    return {"message": "Task updated successfully."}
