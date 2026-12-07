@@ -38,3 +38,24 @@ VALUES
     ('Induction studies', 'This is a subject that how the air gets inside the engine for better performance', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
     ('Superchargers', 'This is a subject that explains how the Superchargers work in a engine', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
     ('Turbochargers', 'This is a subject that explains how the Turbochargers work in a engine', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+
+CREATE TABLE Category(
+    Category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name VARCHAR(100) UNIQUE NOT NULL,
+    Description TEXT,
+    Created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Task(
+    task_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    priority VARCHAR(20) NOT NULL CHECK (priority IN ('Low', 'High', 'Medium')),
+    status VARCHAR(20) NOT NULL CHECK (status IN ('Pending', 'In Progress', 'Completed')),
+    due_date DATETIME,
+    category_id INTEGER NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES Category(Category_id) ON DELETE RESTRICT
+);
