@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 
-router = APIRouter()
+router = APIRouter(
+    tags=["General"]
+)
 
 @router.get("/hello")
 def hello():

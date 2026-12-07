@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-class Notecreate(BaseModel):
+class NoteCreate(BaseModel):
     heading: str
     content: str
 

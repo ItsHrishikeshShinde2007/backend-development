@@ -4,7 +4,9 @@ from pydantic import BaseModel
 
 from database.connection import get_db
 
-router = APIRouter()
+router = APIRouter(
+    tags=["cars"]
+)
 
 class CarCreate(BaseModel):
     car_id: int
