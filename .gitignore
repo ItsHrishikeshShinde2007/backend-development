@@ -6,3 +6,33 @@ venv/
 .vscode/
 run.txt
 database/*.db
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment configuration
+.env
+
+# IDE configuration
+.vscode/
+
+# Local database files
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# Testing and development cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Personal execution documentation
+run.txt
