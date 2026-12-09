@@ -30,15 +30,11 @@ The `database/` directory contains the components responsible for database struc
 - `seed.sql` — Contains SQL statements for populating the database with initial or sample data.
 - `backend.db` — SQLite database file containing the database structure and stored records.
 
-[Database Documentation](database/README.md)
-
 ### FastAPI
 
 The `fastapi/` directory contains standalone API implementations focused on understanding HTTP methods, RESTful API design, request handling, CRUD operations, and resource management.
 
 These implementations provide the technical foundation for developing more structured backend applications.
-
-[FastAPI Documentation](fastapi/README.md)
 
 ### Application Source
 
@@ -47,8 +43,6 @@ The `src/` directory contains the modular backend application, separating applic
 - `main.py` — Serves as the application entry point and brings application components together.
 - `models/` — Contains resource-specific data model definitions.
 - `routers/` — Contains resource-specific API routing and endpoint implementations.
-
-[Application Architecture](src/README.md)
 
 ### Dependency Management
 
