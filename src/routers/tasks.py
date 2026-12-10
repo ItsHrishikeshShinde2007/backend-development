@@ -35,6 +35,12 @@ def add_a_new_task(task: TaskCreate, connection: sqlite3.Connection = Depends(ge
 @router.put("/tasks/{task_id}")
 def update_a_task(task_id: int, task: TaskUpdate, connection: sqlite3.Connection = Depends(get_db)):
     cursor = connection.cursor()
-    cursor.execute("UPDATE Task SET title = ?, description = ?, priority = ?, status = ?, due_date = ?, category_id = ? WHERE id = ?;", (task.title, task.description, task.priority, task.status, task.due_date, task.category_id, task_id))
+    if task.due_date is not None:
+        due_date = task.due_date.isoformat()
+    else:
+        due_date = None
+    cursor.execute("UPDATE Task SET title = ?, description = ?, priority = ?, status = ?, due_date = ?, category_id = ? WHERE task_id = ?;", (task.title, task.description, task.priority, task.status, task.due_date, task.category_id, task_id))
+    if cursor.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Task not found.")
     connection.commit()
     return {"message": "Task updated successfully."}
