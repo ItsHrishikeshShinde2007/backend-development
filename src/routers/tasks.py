@@ -87,3 +87,12 @@ def partially_update_task(task_id: int, task: TaskPatch, connection: sqlite3.Con
 
     connection.commit()
     return {"message": "Task partially updated successfully."}
+
+@router.delete("/tasks/{task_id}")
+def delete_a_task(task_id: int, connection: sqlite3.Connection = Depends(get_db)):
+    cursor = connection.cursor()
+    cursor.execute("DELETE FROM Task WHERE task_id = ?;", (task_id,))
+    if cursor.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Task does not exist.")
+    connection.commit()
+    return{"Message":"The task is successfully deleted."}
